@@ -1,0 +1,23 @@
+{
+  "format": "oxyyra-ai-setup",
+  "version": 1,
+  "name": "Your business setup",
+  "preferences": {
+    "reply_length": "short",
+    "emoji_level": "natural",
+    "default_tone": "context_aware",
+    "preferred_language": "English",
+    "match_customer_language": true,
+    "clarify_incomplete_context": true,
+    "default_adjustment": "none"
+  },
+  "voice": {
+    "voice_description": "",
+    "reply_instructions": "",
+    "preferred_phrases": [],
+    "avoided_phrases": [],
+    "sign_off_style": "",
+    "business_facts": ""
+  },
+  "examples": []
+}

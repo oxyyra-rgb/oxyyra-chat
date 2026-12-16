@@ -1,0 +1,23 @@
+# Android welcome and account flow
+
+The small logo launch animation is unchanged. Normal launch now opens the workspace. The optional three-page introduction is available from sign-in choices, with soft drifting green wisps on black, concise copy, progress marks and pill navigation. Sign-in/account creation share the animated background at a lower intensity. Motion stops when hidden or detached; system reduced-motion uses a still background.
+
+New account flow: workspace → sign-in/account choices → account details → dark month/day/year birthday wheels → explicit confirmation → Supabase signup → email confirmation where configured → native sign-in → workspace. Existing accounts sign in normally; this version does not request another birthday from them. Passwords and birthday drafts are memory-only. Returning from the birthday step or a signup failure clears the password and requires re-entry.
+
+## Current age rule and limits
+
+The owner chose to build younger-user support separately before permitting under-18 accounts. This Android version therefore retains the website's existing 18+ **self-declaration**, not verified identity/age. Native signup validates the selected calendar date and sends the same name/workspace/adult-declaration metadata as the website. The exact birthday is not uploaded or saved. Supabase still decides session creation and email confirmation. Client-editable user metadata must never be treated as authorization or proof of adulthood.
+
+This UI is not a younger-user safety system. It does not alter the website's age checks, database schema, generation functions or content rules, and declaring an adult age does not enable any new content entitlement.
+
+A younger-user rollout needs a separately reviewed minimum signup age/privacy policy, account-owned age status resolved by the server, non-explicit defaults for unknown ages, and enforcement in every generation route (website, Android, Windows Mini, extension). Personalization, purchased setups and client-supplied fields must never override it. Tests must cover direct API calls, copied setups, edited metadata, stale tokens and cross-platform account switching. Lowering a UI age limit is insufficient.
+
+## Verification
+
+Run `scripts/build-android.ps1 -WelcomeChecks` to build unit tests, lint, the debug APK and the optional framework-only device test APK. The device runner is `com.oxyyra.chat.test/com.oxyyra.chat.WelcomeChecks`. It uses dummy form inputs and an under-18 date, never completes an eligible signup, never takes payments/generates AI replies and never signs out the owner. It verifies screen structure, secure password windows, no initial edit focus, dark birthday wheels, February/day clamping and the current under-18 block. The updated runner also checks that the birthday confirmation button is fully visible with bottom safe-area spacing. It captures only onboarding, account choices and the dummy birthday screen, never login/password screens.
+
+These checks do not verify a real signup confirmation email or native Google authentication. Google authentication remains a separate follow-on feature. Phone installation replaces the app binary but preserves its saved login and preferences; the tour is now optional rather than forced on launch.
+
+Physical-device checks passed on the Redmi Note 11 on 10 October 2026. The initial helper binary's stale reflection call was corrected; the final runner reported `INSTRUMENTATION_CODE: -1` and the full welcome/form/calendar checks passed. Only dummy details were used. The test helper and generated screenshots were removed from the phone afterward; the main app and saved account preferences remain installed. Real account creation/email delivery is not claimed tested.
+
+Final visual review found insufficient bottom spacing on the birthday action in that first device build. Safe-area handling now explicitly uses edge-to-edge layout on all pages and pads the actual inset recipient instead of a mutable reference to the next page. The corrected main APK passed 20 JVM tests, lint (0 errors/25 warnings) and signature verification, and installed successfully. After an initially cancelled helper install, the owner closed the app and approved the retry. The updated runner passed on the Redmi Note 11, including the complete button bounds and bottom safe-area check (`INSTRUMENTATION_CODE: -1`). Visual inspection of the new dummy birthday preview confirmed the complete rounded button with bottom spacing. Latest previews are in ignored `.qa/android-welcome-safe-area`; earlier screenshots depict the pre-correction build. The helper and four phone-side screenshots were removed again. No device security settings, saved login, real accounts or credits were changed.

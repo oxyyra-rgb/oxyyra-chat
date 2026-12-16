@@ -1,0 +1,9 @@
+"use client";
+import {useEffect,useState} from 'react';
+import {createClient} from '../../lib/supabase/client';
+export default function MarketingPreference(){
+ const [subscribed,setSubscribed]=useState(false),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ useEffect(()=>{let canceled=false;void createClient().rpc('marketing_preference').then(({data,error})=>{if(canceled)return;if(error)setError('Email preference is unavailable. Try again later.');else setSubscribed(Boolean(data?.subscribed));setLoading(false);});return()=>{canceled=true;};},[]);
+ async function change(){setBusy(true);setError('');setNotice('');try{const {data,error}=await createClient().rpc('marketing_preference',{p_subscribed:!subscribed});if(error)throw Error('Email preference could not be saved.');setSubscribed(Boolean(data.subscribed));setNotice(data.subscribed?'You opted in to promotional emails.':'Promotional emails are off.');}catch(e){setError(e instanceof Error?e.message:'Could not save.');}finally{setBusy(false);}}
+ return <div style={{marginTop:26,padding:22,borderRadius:16,background:'#171713'}}><h3 style={{fontSize:14,margin:'0 0 9px'}}>Promotional emails</h3><p style={{fontSize:12,color:'#a29f90',lineHeight:1.8,margin:'0 0 16px'}}>Receive Oxyyra offers and promotions by email. Optional and off by default; unsubscribe anytime. Account, receipt and security emails are separate.</p><button className="settings-save-button" disabled={loading||busy||Boolean(error)&&!notice} aria-pressed={subscribed} onClick={()=>void change()}>{loading?'Loading preference…':busy?'Saving…':subscribed?'Turn promotional emails off':'Opt in to promotional emails'}</button>{notice&&<p role="status" style={{fontSize:12}}>{notice}</p>}{error&&<p role="alert" style={{fontSize:12}}>{error}</p>}</div>;
+}

@@ -1,0 +1,11 @@
+.reminder,.completion{box-sizing:border-box}
+.reminder{display:flex;align-items:center;gap:20px;padding:24px;margin-bottom:28px;border-radius:16px;background:linear-gradient(110deg,#191a16,#11120f 70%);color:#eeeae1}
+.icon{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:14px;background:#24281f;color:#b6cd9e}
+.reminder>div{flex:1;min-width:0}.reminder small,.completion>small{color:#aab996;font-size:9px;font-weight:600;letter-spacing:.13em}
+.reminder h2{margin:7px 0;font-size:19px;font-weight:500;letter-spacing:-.025em}.reminder p{margin:0;max-width:570px;font-size:12px;line-height:1.7;color:#aaa99f}
+.reminder button,.completion button{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0;min-height:42px;padding:11px 17px;border:0;border-radius:10px;background:#c2d5ab;color:#151b0f;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.reminder button:hover,.completion button:hover{background:#d0e0bc}.reminder button:focus-visible,.completion button:focus-visible{outline:2px solid #d0e0bc;outline-offset:4px}
+.completion{display:flex;align-items:center;flex-direction:column;text-align:center;gap:13px;width:min(100%,650px);padding:24px 20px 28px;margin:0 auto;color:#eeeae1}
+.completion .icon{background:transparent;width:38px;height:38px}.completion h2{margin:0;font-size:28px;font-weight:500;letter-spacing:-.045em;line-height:1.15}.completion p{margin:0;max-width:500px;color:#aaa99f;font-size:13px;line-height:1.8}.completion button{margin:3px 0}.note{max-width:420px;color:#77786f;font-size:10px;line-height:1.7}.centered{margin-block:auto;padding-block:45px}
+@media(max-width:700px){.reminder{flex-wrap:wrap;gap:14px;padding:20px}.reminder>div{flex-basis:calc(100% - 60px)}.reminder button{margin-left:60px}.completion{padding:20px 16px 25px;gap:11px}.completion h2{font-size:25px}.completion p{font-size:12px}.centered{padding-block:35px}}
+@media(prefers-reduced-motion:reduce){.completion{scroll-behavior:auto}}

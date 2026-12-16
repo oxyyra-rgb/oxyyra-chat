@@ -1,0 +1,19 @@
+# Default AI Plugin housing removal — 14 October 2026
+
+Correction: the initial release below was verified with esbuild/source CSS and did not actually remove the outer form fill in Next's production bundle. The production optimizer grouped the card selectors with `:is()`, giving the form the specificity of `.admin-metrics article`. A new production-CSS browser check reproduced the screenshot's `rgb(17, 17, 16)` form background instead of transparent. The follow-up removes `.admin-editor` from that shared card group; it does not rely on a later equal-specificity override. Final verification and replacement release details follow below.
+
+CSS-only follow-up: the editor form has no card radius, its fieldset is explicitly transparent, and each example container is transparent and unboxed. Input/select/button/status-pill fills remain. No saved defaults, backend logic, other admin sections or Android files are changed.
+
+The offline actual-component suite passed and exited successfully. Its housing assertion now checks the editor, fieldset, sections and every example container for transparent computed backgrounds; field charcoal and all editing/validation/minimize behavior remain verified. Phone screenshots were visually inspected. The remote Next.js 16.3.8 production build and TypeScript checks passed (11-second remote build).
+
+## Production cascade fix
+
+The initial test injected esbuild-compiled admin CSS and source global styles. It missed Next's optimizer turning the mixed class/element card-selector list into `:is(...)`: every list member then inherits the `article` selector's higher specificity. This made the old #111110 fill and 13px corners win over the editor's later transparent/zero-radius rule. The screenshot was not merely stale browser state.
+
+`verify-admin-ai-polish.mjs --production-css` now reads the real `.next/static/chunks` CSS, maps the actual Next module class into the offline component fixture, and loads all split base-theme chunks. It additionally checks the client base typography and the form's zero radius. The old production bundle reproduced the failure (rgb(17, 17, 16) instead of transparent); the rebuilt fixed bundle passed the full suite at 1440/900/768/390/320px. Adding all base chunks also avoids a partial-style preview with a browser-default font. Interactive tests still use dummy data only, not a live PIN or live default save. Production-CSS screenshots were visually inspected.
+
+Replacement production build: `dpl_4KfgMCvMTW29VySFN4mzuUm1fogh`, https://oxyyra-chat-r0p7f75pc-oxyyra-rgbs-projects.vercel.app, Next.js 16.3.8, 12-second remote build, READY and promoted to https://chat.oxyyra.com/admin. Exact-source and anonymous access-guard checks passed before promotion and again on the live domain afterward. The 15-minute error-only scan (limit 100) returned no error records. Deployment Protection is retained; drains and continuous monitoring were not changed or inspected. The browser-inspection helper could not initialize due to a Windows sandbox setup error, so the user's existing tab was not inspected or changed. Stored defaults are unchanged.
+
+Production deployment: `dpl_Co8vsKGn8ruQew9U6wJ9EcZ33keA`, https://oxyyra-chat-f4z1e7941-oxyyra-rgbs-projects.vercel.app, existing oxyyra-rgbs-projects / oxyyra-chat project. READY and promoted to https://chat.oxyyra.com/admin. Source is the tested local working tree (no root Git metadata). Existing dependency advisories are unchanged; no unrelated dependency upgrades were made.
+
+Exact-source hash checks passed before promotion and again on the live domain. Both staged and live anonymous admin requests redirect to login; anonymous default reads return 401 without a private payload. No real admin PIN or default save was used. The 15-minute error-only scan (limit 100) returned no error records. Deployment Protection remains enabled; drains and continuous monitoring were not changed or inspected.

@@ -1,0 +1,19 @@
+.page { min-height: 100dvh; background: #0b0d0c; color: #e7e7e7; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+.brand { color: #e7e7e7; text-decoration: none; font-size: 22px; font-weight: 600; margin-bottom: 48px; }
+.brand span { font-size: 13px; color: #89918d; font-weight: 400; }
+.card { width: min(100%, 460px); border-radius: 20px; background: #151a17; padding: 32px; }
+.icon { color: #35d07f; margin-bottom: 20px; }
+.card h1 { font-size: 24px; line-height: 1.3; font-weight: 600; margin: 0 0 12px; }
+.card p { color: #a0a8a3; font-size: 14px; line-height: 1.65; margin: 0 0 24px; }
+.account { background: #202822; border-radius: 10px; padding: 14px 16px; display: grid; gap: 5px; margin-bottom: 24px; }
+.account span { color: #89918d; font-size: 12px; }
+.account strong { font-weight: 500; font-size: 14px; overflow-wrap: anywhere; }
+.card button { width: 100%; background: #35d07f; color: #09180f; border: 0; border-radius: 10px; padding: 13px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; }
+.card button:disabled { opacity: .5; cursor: wait; }
+.card button:focus-visible, .link:focus-visible { outline: 2px solid #e7e7e7; outline-offset: 4px; }
+.card .small { font-size: 12px; margin: 12px 0 20px; }
+.card .error { color: #dda8a8; font-size: 13px; }
+.link { color: #e7e7e7; font-size: 13px; text-decoration: none; }
+.card footer { display: flex; gap: 10px; color: #89918d; font-size: 12px; line-height: 1.6; margin-top: 28px; }
+.card footer svg { flex-shrink: 0; margin-top: 3px; }
+@media (max-width: 480px) { .card { padding: 24px; } .brand { margin-bottom: 32px; } }

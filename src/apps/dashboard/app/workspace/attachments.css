@@ -1,0 +1,24 @@
+.workspace-composer .workspace-file-input { display: none; }
+.workspace-attachment-picker { position:relative; flex-shrink:0; }
+.workspace-attachment-menu { position:absolute; z-index:30; bottom:calc(100% + 10px); left:0; width:236px; max-width:calc(100vw - 48px); padding:6px; border:0; border-radius:12px; background:#1b1b19; }
+.workspace-attachment-menu > button { display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:10px 12px; border:0; border-radius:8px; text-align:left; color:#e7e7e3; background:transparent; font:inherit; font-size:12px; }
+.workspace-attachment-menu > button > svg { flex-shrink:0; color:#b4b4aa; }
+.workspace-attachment-menu > button span { display:grid; gap:4px; }
+.workspace-attachment-menu > button small { color:#898980; font-size:10px; }
+.workspace-attachment-menu > button:is(:hover,:focus-visible) { outline:none; background:#292925; }
+.workspace-attachment-menu > small { display:block; padding:7px 12px 8px; color:#898980; font-size:10px; }
+@media (forced-colors:active) { .workspace-attachment-menu > button:focus-visible { outline:2px solid Highlight; } }
+.workspace-attachment-tray { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; min-width:0; }
+.workspace-attachment-chip { display:flex; align-items:center; gap:8px; min-width:0; max-width:calc(50% - 4px); padding:6px 8px 6px 6px; border:0; border-radius:8px; color:#d8d8d3; background:#22221f; font-size:11px; }
+.workspace-attachment-chip img { width:34px; height:34px; object-fit:cover; border-radius:5px; }
+.workspace-attachment-chip > svg { width:34px; flex-shrink:0; color:#a4a49b; }
+.workspace-attachment-chip > span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.workspace-attachment-chip button { flex-shrink:0; display:grid; place-items:center; width:28px; height:28px; padding:0; border:0; border-radius:6px; background:transparent; color:#999990; cursor:pointer; }
+.workspace-attachment-chip button:hover { color:#eee; background:#30302c; }
+.workspace-composer .workspace-attachment-hint { display:block; text-align:left; margin:8px 0 0; color:#8b8b81; font-size:10px; line-height:1.6; }
+.workspace-message-attachments { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0; }
+.workspace-message-attachments > div { display:flex; flex-direction:column; gap:6px; width:144px; padding:8px; border-radius:8px; background:#161614; }
+.workspace-message-attachments img { width:100%; height:100px; object-fit:contain; border-radius:5px; }
+.workspace-message-attachments span { font-size:10px; color:#93938a; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.workspace-composer .composer-add:disabled { opacity:.45; cursor:not-allowed; }
+@media (max-width:600px) { .workspace-attachment-chip { max-width:100%; } .workspace-attachment-chip button { width:36px; height:36px; } }

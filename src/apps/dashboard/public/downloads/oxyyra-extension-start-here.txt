@@ -1,0 +1,157 @@
+Oxyyra Chat 0.2.2 — choose your insertion speed
+
+WHAT'S NEW
+Open the top-right gear > Text insertion > Typing speed. Choose 20, 40, 60, 80,
+100, 120, 180 or 240 WPM, or Fastest (the existing default). The choice is saved
+on this browser and used by the next insertion, for built-in and manual readers.
+WPM is approximate, based on five characters per word; slower speeds take longer.
+Press Esc in the chat field to stop. Draft and conversation-change guards remain.
+
+Smaller generation and loading cards, compact reply actions, and a properly padded
+website-link field. Insert reply now types incrementally without using clipboard
+or paste events. In drawn chats, click Insert then choose the empty reply field
+on the website. Existing drafts are never overwritten, and messages are never
+sent automatically. Escape cancels field selection/typing. Site input rules may
+still reject extension-generated input; this is not hardware-keyboard emulation.
+Reader permissions and AI generation behaviour are unchanged.
+
+Replies is the default, generation-first view. Small Automatic / Manual controls
+switch the reader; Manual opens the rectangle drawer. Settings holds the plugin,
+monitoring controls, message order and website diagnostics. Website access is
+beside drawing when no chat is selected, and is always available in Settings.
+Allow this website requests that site only; it does not generate an AI reply.
+
+Drawn reading now allows visible text in clickable role=button wrappers and
+visually rendered aria-hidden elements. Sender labels, avatar initials, known
+receipts and linked image-preview captions are distinguished using DOM semantics
+and bounded visual heuristics, not a person's name or a hard-coded site rule.
+Review the selected target; heuristics are not verified support for every site.
+
+Draw chat area accepts a single message, narrow boxes, centred messages and
+full-width text. It no longer requires two sides or left/right bubble alignment.
+The last selected message in your chosen order is the reply target; up to seven
+earlier messages provide context. Customer messages defaults to Not specified, so
+unlabelled context is explicitly marked as speaker unknown for the AI.
+Only visible page text inside the box is read. This is not screenshot OCR.
+
+Settings is separate from Replies, and Chat context is collapsed below the
+generation area. Choosing a reader returns to Replies; passive updates do not
+interrupt Settings. The target preview
+shows which message will be answered. Context remains available before Generate.
+
+Automatic reader remains the default. Draw chat area is also available on
+supported sites. Your choice is not replaced by a recovered automatic reader.
+The one-website permission request and text-free access reports are retained.
+
+The existing five-generation shared trial, account, plugins and native readers
+are retained. This update does not change prices, subscriptions or AI allowances.
+
+A small, optional banner lets you know when a newer extension is available.
+Download update opens the Oxyyra download page in a separate tab; install when
+convenient. Remind me tomorrow hides that version's notice for 24 hours. Nothing
+is automatically installed, reloaded or blocked. Chat reading, saved plugins,
+generation settings and required permissions are unchanged.
+
+INSTALL OR UPDATE IN CHROME / BRAVE
+1. Download oxyyra-chat-extension-0.2.2.zip from chat.oxyyra.com/download.
+2. On Windows, right-click the downloaded ZIP, choose Extract All, then Extract.
+   Keep the extracted folder.
+3. Type chrome://extensions into your browser's address bar and press Enter.
+   For Brave, use brave://extensions instead.
+4. Enable Developer mode at the top right of the extensions page.
+5. If updating, find the previous Oxyyra Chat extension, click Remove and confirm.
+   Skip this step for your first install. Removing it resets local extension
+   settings, not your website account or saved website history.
+6. Click Load unpacked at the top left. Choose the extracted folder containing
+   manifest.json, then Select Folder or Open. Do not choose the ZIP file.
+7. Open your chat website. Click the puzzle icon beside the address bar, then
+   Oxyyra Chat to open the side panel. You can pin Oxyyra for easier access.
+8. Click Connect or Continue on Oxyyra and follow the prompt. It connects to the
+   Oxyyra account signed in on the website. If asked, sign in first. You can also
+   connect from chat.oxyyra.com/extension/connect.
+
+Once connected, return to the chat website and refresh it. Confirm version 0.2.2.
+Approve that specific website's access if Chrome asks, then choose your reader
+and generation settings. Firefox is not supported by this ZIP.
+
+UPDATE NOTICES
+- This feature starts with v0.1.15. Users on older builds must update once to
+  receive notices for future releases; older installed code cannot be changed
+  remotely by publishing a new ZIP.
+- The visible extension panel checks public version-only metadata, with a
+  six-hour local cache. Offline checks fail quietly; no account, active chat URL
+  or conversation text is sent for this check. There are no closed-panel push
+  notifications and no new required notification/all-websites permission.
+- A snooze is per version. A later version can show its own notice. The notice
+  stays optional, even if you continue to use an older installed build.
+
+CONVERSATION CONTEXT
+- ChatTool (agents.moderationinterface.com/chat/) and WhatsApp Web are configured.
+- Open Chat context to see "N messages in AI context" and review the recognised
+  customer/moderator texts, oldest first: up to eight total, including the latest.
+- Context refreshes when older messages load and again immediately before Generate.
+- If only one message is recognised, open/load earlier history in the chat site
+  and generate again. Oxyyra cannot read history absent from the loaded page.
+- Images and empty entries are excluded. Insertion fills the reply box only;
+  review it and press Send yourself. Oxyyra never automatically sends messages.
+
+READER CHOICE — DRAW CHAT AREA (EXPERIMENTAL)
+Automatic reader is the default and uses the existing ChatTool/WhatsApp readers.
+Draw chat area is available as a first-class choice, not only as a fallback.
+
+1. Open the intended conversation and open Oxyyra's side panel normally.
+2. Choose Manual in Replies (or Settings). On the website, click and drag a
+   rectangle around the message you want to reply to. Include earlier text
+   for context if available; it is optional. Release to select. Esc cancels.
+   Invalid or too-small boxes show a retry instruction; the picker times out
+   after 30 seconds. No page buttons or message-send controls are clicked.
+   A canceled selection stays empty instead of silently choosing another reader.
+3. If Chrome denies access, choose Allow this website inside the panel. Approve
+   Chrome's one-site prompt and retry inspection/selection. When the URL is hidden,
+   Chrome may show its site-access request beside the address bar. If unavailable,
+   enter this tab's website address in the provided field; only its host is asked for.
+4. Open Settings using the top-right gear, then expand Chat options to check
+   Message order (oldest/newest at the top). The last message
+   after ordering is the reply target. Customer messages can stay Not specified;
+   optionally label the customer's left/right side when clear. Speaker identity is
+   not guessed for full-width or centred text. No site template is learned.
+5. Open Chat context and review the detected conversation. Only recognised,
+   visible text within the rectangle is used: at most eight total text messages,
+   including the reply target. One message is sufficient. Fully hidden/offscreen
+   text, drafts, profile asides, known timestamps and images are excluded.
+   Do not include unrelated page areas; review the target and context before
+   generating. Unknown earlier speakers are visibly labelled in Chat context.
+6. Click Generate replies. Flexible reader always uses manual generation,
+   without changing your usual Auto/Manual preference on configured sites.
+7. Click Insert reply, then click the empty reply field on the website. Typing
+   begins there; no paste event or clipboard is used. Esc cancels. Existing drafts
+   are not replaced. If a site rejects input, check any partial text before trying
+   again. Copy reply remains available. Oxyyra never automatically sends messages.
+8. Choose Automatic reader to return to automatic detection. Old selected-area
+   suggestions are cleared; they cannot be inserted into a different conversation.
+9. The chosen area and mode reset on page reload. Redraw after resizing, scrolling
+   the entire page, or replacing the message panel. Scrolling inside that chat
+   panel refreshes which visible messages are read within the box. A site
+   permission granted through Chrome persists
+   until you revoke it under the extension's Site access settings.
+
+The flexible reader is NOT confirmed support for Muuzio or Cloudworkers yet.
+Their screenshots alone do not establish DOM structure, frames or message order.
+Share each exact chat-page origin and its text-free inspection JSON to verify it.
+Only the selected normal-page transcript is supported. Cross-origin/embedded
+frames, closed shadow roots, image text and unloaded history are not read.
+There is no automatic blanket all-websites grant or automatic history scrolling.
+The manifest declares optional website-access capability so users can approve
+individual sites at runtime. New grants are never requested automatically.
+
+TROUBLESHOOTING
+Open Settings -> Website access & diagnostics -> Inspect this chat ->
+Download inspection report on the open conversation.
+Inspection does not require a chat to exist. A normal non-chat page can return
+zero chat candidates; that is different from Chrome denying permission.
+Inspection is available even without Oxyyra sign-in. The downloaded report uses
+structural categories, counts and flags; it excludes actual message text, IDs,
+profile/draft values, passwords, cookies and credentials. Share the JSON with
+the developer if recognition fails. Browser/enterprise restrictions are not bypassed.
+If inspection itself is blocked, Download access report includes only the site
+origin, diagnostic code and access/API status, never a full URL or chat contents.

@@ -1,0 +1,13 @@
+import type { AiSetup } from "../../lib/ai-setup";
+export type Section = "overview" | "store" | "billing" | "campaigns" | "clients" | "registrations" | "usage" | "subscriptions" | "purchases" | "default" | "security" | "support" | "emails" | "marketing";
+export type Campaign = { id?: string; title: string; message: string; image_path: string; button_label: string; button_url: string; audience: string; enabled: boolean; starts_at: string; ends_at: string | null; priority: number; revision: number; screens: string[] };
+export type Client = { id: string; email: string; display_name: string | null; created_at: string; last_sign_in_at: string | null; suspended: boolean; notes: string; password_reset_required: boolean };
+export type Subscription = { organization_id: string; plan_id: string; status: string; current_period_start: string; current_period_end: string; cancel_at_period_end: boolean; billing_provider: string | null; organizations: { name: string } | null; subscription_plans: { name: string; billing_interval: string } | null };
+export type Purchase = { id?: string; reference: string; email: string; amount_cents: number; currency: string; status: string; paid_at: string | null; created_at: string; ai_setup_products?: { name: string }; subscription_plans?: { name: string } };
+export type Overview = { clients: number; subscriptions: number; purchases: number; campaigns: number; audit: { id: string; action: string; target: string; created_at: string }[] };
+export type DefaultProfile = { setup: AiSetup; revision: number; updated_at: string; storage_path: string };
+export type Revenue = {label: "today" | "week" | "month" | "all"; currency: string; amount_cents: number; payments: number};
+export type StoreProduct = {id:string;name:string;version:number;category:string;price_cents:number;currency:string;is_available:boolean;source_path:string|null;published_at:string};
+export type StoreImport = {path:string;status:string;error:string|null;updated_at:string};
+export type AdminPlan = {id:string;name:string;billing_interval:string;monthly_action_limit:number;daily_action_limit:number|null;included_seats:number;device_limit_per_user:number;features:string[];capabilities:Record<string,boolean|number>;is_public:boolean;admin_revision:number};
+export type AdminData = { overview?: Overview; rows?: (Campaign | Client | Subscription | Purchase)[]; total?: number; profile?: DefaultProfile; revenue?:Revenue[];products?:StoreProduct[];imports?:StoreImport[];plans?:AdminPlan[];prices?:{plan_id:string;price_cents:number;additional_seat_price_cents:number}[];promotions?:import("../../../../packages/shared/src/commerce").Promotion[];providerPlans?:{plan_code:string;environment:string;plan_id:string;currency:string;amount_cents:number}[] };

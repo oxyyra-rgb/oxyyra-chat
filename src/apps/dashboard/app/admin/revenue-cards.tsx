@@ -1,0 +1,4 @@
+import type {Revenue} from "./admin-types";
+export default function RevenueCards({rows}:{rows:Revenue[]}){
+  return <><p>Successful plugin and subscription payments · Nairobi time · week starts Monday. Gross receipts before provider fees; refunded or reversed subscription payments are excluded.</p><div className="admin-metrics admin-revenue">{([["today","Today"],["week","This week"],["month","This month"],["all","All time"]] as const).map(([id,label])=><article key={id}><small>{label}</small>{["KES","USD"].map(currency=>{const r=rows.find(x=>x.label===id&&x.currency===currency);return <div key={currency}><strong>{new Intl.NumberFormat("en",{minimumFractionDigits:2,maximumFractionDigits:2}).format((r?.amount_cents??0)/100)}</strong><small>{currency} · {r?.payments??0} {r?.payments===1?"payment":"payments"}</small></div>;})}</article>)}</div></>;
+}

@@ -1,0 +1,14 @@
+# Admin controls
+
+Production: https://chat.oxyyra.com/admin. Access remains restricted to the two configured administrator accounts, with a PIN on entry and a three-minute idle lock.
+
+- Store files: upload new packages, edit the complete JSON and listing metadata, replace a selected product at the same source path/ID, hide/restore and delete. Replacements automatically advance the version. Stale edits and pending imports are rejected. Deletion requires confirmation and a private backup. Purchased content and payment records are retained.
+- Billing & promotions: edit KES prices, included allowances/seats, daily workspace caps, device caps, feature descriptions and workspace/extension access. USD display uses the configured fixed 130 rate; Paystack charges KES. Ordinary price changes apply to future checkouts; existing provider plans and approved renewal amounts are retained.
+- Offers: store, billing or both; optional product target; schedule; everyone or new members. The strongest eligible discount applies without stacking. No offer was enabled during deployment. Monthly discounts define the recurring rate of the new subscription, not just its first payment. The 24-hour pass remains one-time.
+- Existing renewals: use the separate provider-plan preview. Notify affected customers, check the preview, tick the notification confirmation and type MIGRATE. The update is provider-plan-wide and verified afterward. Uncertain results are marked needs_review and must be reconciled with Paystack before retrying. No live renewal migration was run during implementation.
+- Clients: view daily/calendar-month/all-time usage, set daily/monthly AI caps and new-registration device overrides, or sign out all devices. AI caps cannot bypass a subscription or its pooled allowance. Disabling ends the client's Auth sessions/refresh tokens, bans sign-in and clears device slots. Re-enabling does not restore old sessions. These access actions do not cancel a paid renewal.
+- Campaigns: select allowed screens or all eligible screens. Authentication/security screens are excluded.
+
+Daily and calendar-month caps use Africa/Nairobi time. Website session checks run on protected requests and approximately every 15 seconds while visible. Offline clients discover revocation when they reconnect/request access.
+
+Migration: 20261005170438_admin_commerce_access_controls.sql, with 20261005193100_ai_reservation_lifecycle.sql preserving cleanup during existing authorized self-service account/workspace deletion. Approved fixture tests are transaction-rollback tests; temporary accounts, payments, test offers and price edits are not retained. Function lint, type checks, mocked security/payment boundaries, responsive browser checks and public production checks passed. No live charges were taken. Complete an authorized real checkout/receipt check before declaring the entire payment lifecycle launch-verified.

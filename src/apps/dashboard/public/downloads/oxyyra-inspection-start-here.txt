@@ -1,0 +1,26 @@
+Oxyyra Chat 0.1.8 — Inspect this chat
+
+INSTALL THE UPDATE
+1. Download Oxyyra-Chat-0.1.8-Inspection.zip and extract it.
+2. In Chrome open chrome://extensions, or in Edge open edge://extensions.
+3. Enable Developer mode. Disable the older Oxyyra extension to avoid duplicates.
+4. Click Load unpacked. Select the extracted folder containing manifest.json.
+
+CHECK THE CHAT SITE
+5. Open https://agents.moderationinterface.com/login in that same browser.
+6. Sign in and complete any Cloudflare check yourself. Open a conversation.
+7. While that chat tab is selected, click the Oxyyra toolbar icon. If necessary,
+   find Oxyyra in the browser's Extensions menu and pin it first.
+8. Click Inspect this chat in the Oxyyra panel. No Oxyyra sign-in is needed
+   for inspection.
+9. Click Download inspection report and return the downloaded JSON file.
+
+If page access is unavailable, click the Oxyyra toolbar icon again while
+the chat tab is selected, then retry. Opening the side panel alone on a
+different website does not grant access to the chat tab.
+
+This update diagnoses why a site is not being read. It does not yet add a
+ChatTool message reader. The report identifies page structure, input boxes,
+and possible chat elements so the reader can be investigated on your setup.
+It excludes message text, passwords, input values and cookies. The report
+stays on your computer unless you choose to share the downloaded file.

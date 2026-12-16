@@ -1,0 +1,528 @@
+/* Oxyyra's existing dark surfaces and green accents, without decorative strokes.
+   This is a deliberate site-wide theme rule. SVG icons and loading indicators
+   remain intact; keyboard focus uses a soft glow rather than an outline. */
+body.oxyyra-soft-surfaces :where(div, section, article, header, footer, nav, aside,
+  form, fieldset, label, button, input, textarea, select, table, thead, tbody, tr,
+  td, th, a, span, p, h1, h2, h3, h4, details, summary, ul, ol, li, img, hr),
+body.oxyyra-soft-surfaces :where(div, section, article, header, footer, nav,
+  aside, button, a, span)::before,
+body.oxyyra-soft-surfaces :where(div, section, article, header, footer, nav,
+  aside, button, a, span)::after {
+  border-width: 0 !important;
+}
+
+body.oxyyra-soft-surfaces :is(.nav-item.active, .metric-card, .panel,
+  .landing-suggestions button.selected, .history-list article > form input,
+  .my-ai-length.selected) {
+  box-shadow: none;
+}
+
+body.oxyyra-soft-surfaces :is(input, textarea, select):focus {
+  box-shadow: none;
+}
+
+body.oxyyra-soft-surfaces :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: none !important;
+  box-shadow: 0 8px 28px -7px rgba(53, 208, 127, 0.5) !important;
+  filter: brightness(1.18);
+}
+
+/* The admin console stays flat, including keyboard focus. These rules follow
+   the shared focus treatment so no site-wide glow can bleed into admin fields. */
+body.oxyyra-soft-surfaces .admin-shell,
+body.oxyyra-soft-surfaces .admin-shell *,
+body.oxyyra-soft-surfaces .admin-shell *:focus-visible,
+body.oxyyra-soft-surfaces .admin-shell *::before,
+body.oxyyra-soft-surfaces .admin-shell *::after {
+  box-shadow: none !important; text-shadow: none !important; filter: none !important;
+}
+
+/* Workspace and store search stay flat in every interaction state. This also
+   overrides the shared keyboard-focus glow and decorative pseudo-elements. */
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search),
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search) *,
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search) *:focus-visible,
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search)::before,
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search)::after,
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search) *::before,
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search) *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+body.oxyyra-soft-surfaces .workspace-shell .glow-field { display: none; }
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search) :is(input, textarea):focus-visible {
+  background-color: #1c1c1a;
+}
+body.oxyyra-soft-surfaces .workspace-shell :is(button, a, summary, [tabindex]):focus-visible,
+body.oxyyra-soft-surfaces .setup-shop-search:focus-within {
+  background-color: #222220;
+}
+body.oxyyra-soft-surfaces :is(.workspace-shell, .setup-shop-search) :is(button, a):focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.billing-currency { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+.billing-currency .settings-select, .shop-currency { width: 200px; flex-shrink: 0; }
+.billing-currency small, .billing-renewal p { color: var(--navigation-text); font-size: 12px; line-height: 1.6; }
+.billing-renewal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 20px 0; padding: 18px; border-radius: 12px; background: #111110; }
+.billing-renewal button { padding: 12px 16px; border: 0; border-radius: 9px; color: #e7e7e7; background: #242424; font: inherit; cursor: pointer; }
+.shop-currency .settings-select-trigger, .billing-currency .settings-select-trigger { color: #e7e7e7; background: #191919; font-size: 12px; }
+@media (max-width: 640px) { .shop-currency { width: 100%; } }
+
+/* Settings stays flat, including its portaled dropdowns. Keep keyboard focus
+   visible with a quiet fill instead of glows, shadows or brightness filters. */
+body.oxyyra-soft-surfaces :is(.settings-shell, .settings-select-menu),
+body.oxyyra-soft-surfaces :is(.settings-shell, .settings-select-menu) *,
+body.oxyyra-soft-surfaces :is(.settings-shell, .settings-select-menu) *:focus-visible,
+body.oxyyra-soft-surfaces :is(.settings-shell, .settings-select-menu) *::before,
+body.oxyyra-soft-surfaces :is(.settings-shell, .settings-select-menu) *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+body.oxyyra-soft-surfaces .settings-shell :is(input, textarea, select):focus {
+  background-color: #242424;
+}
+body.oxyyra-soft-surfaces .settings-shell :is(button, a, summary, [tabindex]):focus-visible {
+  background-color: #292929;
+}
+body.oxyyra-soft-surfaces .settings-shell :is(.my-ai-primary, .settings-save-button, .settings-form > button):focus-visible {
+  background-color: var(--accent);
+}
+
+/* Match the other Settings categories: one panel, with unboxed sections. */
+.oxyyra-soft-surfaces .my-ai-card { padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.settings-panel .my-ai-fields { gap: 32px; }
+.settings-panel .my-ai-card > header { margin-bottom: 19px; }
+.settings-panel .my-ai-card > header > svg {
+  width: 39px; height: 39px; margin-top: 0; padding: 10px;
+  color: var(--accent); background: var(--accent-soft); border-radius: 10px;
+}
+.oxyyra-soft-surfaces .my-ai :is(input, textarea, select) { background: #1a1a1a; }
+.oxyyra-soft-surfaces .my-ai-length { background: #1a1a1a; }
+.oxyyra-soft-surfaces .my-ai-length.selected { background: var(--accent); }
+.oxyyra-soft-surfaces .my-ai-length:disabled { background: #151515; }
+.oxyyra-soft-surfaces .my-ai-library article { background: #191919; }
+.settings-option-arrow, .settings-mobile-back { display: none; }
+
+/* The page chrome stays put; only the settings body scrolls. */
+.settings-shell { height: 100dvh; min-height: 0; overflow: hidden; }
+.settings-main { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; }
+.settings-topbar { flex-shrink: 0; position: relative; z-index: 20; }
+.settings-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+.settings-section-nav { top: 0; }
+.settings-topbar .breadcrumb { font-size: 13px; }
+.settings-mobile-logo { display: none; flex-shrink: 0; }
+.my-ai-length-dropdown { display: none; margin: -5px 0 18px; }
+
+/* One quiet custom selector for every Settings category. */
+.settings-select { display: block; min-width: 0; width: 100%; }
+.settings-select-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 46px; padding: 11px 13px; border: 0; border-radius: 9px;
+  background: #1a1a1a; color: var(--settings-text); text-align: left; cursor: pointer;
+  font: inherit; font-size: var(--navigation-font-size); font-weight: 400; line-height: 1.5;
+}
+.settings-select-trigger > span { min-width: 0; }
+.settings-select-value { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-select-trigger > svg { flex: 0 0 auto; color: var(--settings-text); }
+.settings-select-trigger small { display: block; margin-top: 3px; color: var(--settings-muted); font-size: 11px; font-weight: 400; }
+.settings-select-trigger:disabled { opacity: .5; cursor: not-allowed; }
+body.oxyyra-soft-surfaces :is(.settings-select-trigger, .settings-select-option):focus-visible {
+  box-shadow: none !important;
+  filter: none;
+  background: #292929;
+}
+.settings-select-menu {
+  position: fixed; z-index: 180; padding: 6px; overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 11px; background: #222222; color: var(--settings-text);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .5); scrollbar-width: thin;
+}
+.settings-select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; padding: 10px 11px; border: 0; border-radius: 7px;
+  color: var(--settings-text); background: transparent; text-align: left; cursor: pointer;
+  font: inherit; font-size: var(--navigation-font-size); font-weight: 400; line-height: 1.5;
+}
+.settings-select-option > span { min-width: 0; }
+.settings-select-option small { display: block; margin-top: 3px; font-size: 11px; color: var(--settings-muted); }
+.settings-select-option > svg { flex: 0 0 auto; color: var(--accent); }
+.settings-select-option.highlighted { background: #303030; }
+.settings-select-option:disabled { color: var(--settings-text); opacity: .6; cursor: not-allowed; }
+.settings-select-option:disabled > svg { color: #959b94; }
+
+/* Keep the main menu's type scale: soft-white labels/values, muted descriptions.
+   Only the selected category label is white; accent/danger colors remain semantic.
+   Include portaled menus/dialogs so they use the same tokens as the page. */
+:is(.settings-content, .settings-dialog, .settings-select-menu) {
+  --settings-text: #e7e7e7;
+  --settings-muted: var(--navigation-text);
+  --settings-placeholder: var(--navigation-text);
+}
+.settings-panel, .settings-dialog { font-size: var(--navigation-font-size); color: var(--settings-text); }
+.settings-panel .my-ai { font-size: inherit; color: inherit; }
+:is(.settings-panel, .settings-dialog) :is(h2, h3, strong) {
+  font-family: inherit; font-size: var(--navigation-font-size); font-weight: 500;
+  color: var(--settings-text);
+}
+:is(.settings-panel, .settings-dialog) :is(label, .my-ai-label) {
+  font-size: var(--navigation-font-size); font-weight: 400; color: var(--settings-text);
+}
+:is(.settings-panel, .settings-dialog) :is(input, textarea, select) {
+  font-family: inherit; font-size: var(--navigation-font-size); color: var(--settings-text);
+  -webkit-text-fill-color: var(--settings-text);
+}
+:is(.settings-panel, .settings-dialog) :is(input, textarea)::placeholder {
+  font-size: var(--navigation-font-size); color: var(--settings-placeholder); opacity: 1;
+  -webkit-text-fill-color: var(--settings-placeholder);
+}
+.settings-panel :is(.my-ai small, .my-ai-card header p, .my-ai-switch-row p,
+  .my-ai-facts > p, .my-ai-protection p) { font-size: 11px; color: var(--settings-muted); line-height: 1.6; }
+.settings-panel :is(.my-ai-count, .my-ai-example-heading span, .my-ai-library p > small,
+  .my-ai-length > span, .my-ai-preview-result > span) { font-size: 11px; color: var(--settings-muted); }
+.settings-panel :is(.my-ai-library p, .my-ai-feedback, .my-ai-preview-result p, .my-ai-empty,
+  .my-ai-facts summary) { font-size: var(--navigation-font-size); color: var(--settings-text); }
+.settings-panel :is(.my-ai-primary, .my-ai-secondary, .my-ai-actions > button, .my-ai-upgrade a) {
+  font-size: var(--navigation-font-size); font-weight: 500;
+}
+
+.settings-content { padding-top: 25px; }
+.settings-layout { margin-top: 0; }
+.settings-section-nav strong { font-size: var(--navigation-font-size); font-weight: 400; color: var(--settings-muted); }
+.settings-section-nav button.active strong { color: var(--settings-text); }
+.settings-section-nav small { font-size: 11px; color: var(--settings-muted); line-height: 1.5; }
+.settings-section-nav button:hover:not(.active) strong { color: var(--settings-muted); }
+.settings-panel :is(.settings-locked, .settings-loading, .settings-coming b) {
+  font-size: 11px; color: var(--settings-text);
+}
+.settings-panel :is(.settings-form > button, .settings-save-button, .settings-password-form > button,
+  .settings-device-section header button, .settings-device-section article > button,
+  .settings-privacy-actions button, .danger-actions button, .settings-link-row a) {
+  font-size: var(--navigation-font-size); font-weight: 500;
+}
+.settings-panel :is(.settings-panel-heading p, .settings-form label > small, .setting-row small,
+  .settings-device-section p, .settings-device-section article small, .settings-empty,
+  .settings-permission-note, .settings-coming small, .danger-actions small, .settings-avatar-preview small) {
+  color: var(--settings-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.settings-dialog p { font-size: 11px; color: var(--settings-muted); line-height: 1.6; }
+.settings-dialog .settings-danger-confirm { font-size: var(--navigation-font-size); }
+
+.my-ai-import { margin-bottom: 30px; }
+.my-ai-import input[type="file"] { display: none; }
+.my-ai-import-heading, .my-ai-import-status { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.my-ai-import-heading > div { min-width: 0; }
+.my-ai-import-buttons { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 8px; }
+.my-ai-import-buttons > a { display: inline-flex; align-items: center; }
+.my-ai-import h3 { margin: 0; }
+.my-ai-dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 116px; padding: 24px 16px; margin-top: 18px;
+  border: 0; border-radius: 10px; background: #191919; color: var(--settings-text);
+  font: inherit; text-align: center; cursor: pointer;
+}
+body.oxyyra-soft-surfaces .settings-panel .my-ai-dropzone:is(:hover, :focus-visible, .dragging) { background: #252525; }
+.settings-panel .my-ai-dropzone:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
+.my-ai-dropzone:disabled { cursor: not-allowed; opacity: .6; }
+.my-ai-dropzone small { display: block; }
+.settings-panel :is(.my-ai-import p, .my-ai-import-status p) { margin: 7px 0 0; font-size: 11px; color: var(--settings-muted); line-height: 1.6; overflow-wrap: anywhere; }
+.my-ai-import-review { margin-top: 18px; padding: 16px; border-radius: 9px; background: #191919; }
+.my-ai-import-review .my-ai-actions { margin-top: 14px; }
+.my-ai-import-status { margin-bottom: 25px; }
+
+/* Every active emerald accent references the site's existing --accent token.
+   Disabled actions stay subdued; warnings and destructive actions stay distinct. */
+.settings-section-nav button.active { color: var(--accent); background: #111111; }
+.settings-panel-heading:not(.danger) > span { color: var(--accent); background: var(--accent-soft); }
+.settings-panel :is(.settings-link-row a, .my-ai-actions > button:not(.my-ai-secondary), .my-ai-protection svg) { color: var(--accent); }
+.settings-panel :is(.my-ai-primary, .my-ai-secondary, .settings-form > button, .settings-save-button) {
+  color: #082215; background: var(--accent); opacity: 1;
+}
+.settings-panel :is(.my-ai-primary, .my-ai-secondary, .settings-form > button, .settings-save-button):hover:not(:disabled) {
+  background: var(--accent);
+}
+.settings-panel :is(.my-ai-primary, .my-ai-secondary, .settings-form > button, .settings-save-button):disabled {
+  opacity: .45;
+}
+body.oxyyra-soft-surfaces .settings-panel :is(.my-ai-secondary, .my-ai-length.selected, .settings-toggle.on):focus-visible {
+  background: var(--accent);
+}
+body.oxyyra-soft-surfaces .settings-panel :is(.my-ai-primary, .my-ai-secondary, .my-ai-length.selected, .settings-form > button, .settings-save-button):focus-visible {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+body.oxyyra-soft-surfaces .settings-shell .settings-toggle.on:focus-visible i { background: #e7e7e7; }
+.settings-panel .my-ai-length.selected :is(strong, small, span) { color: #082215; }
+.settings-shell .settings-toggle.on { background: var(--accent); }
+.settings-shell .settings-toggle.on i { background: #082215; }
+.settings-panel :is(.my-ai-count, .my-ai-preview-result, .my-ai-feedback) { background: #191919; }
+.settings-panel .my-ai-count { color: var(--accent); }
+.settings-panel .my-ai-preview-result > span { color: var(--accent); }
+.settings-notice { color: var(--settings-text); background: #191919; }
+.settings-panel .settings-avatar-preview > span { color: var(--accent); background: #191919; }
+.settings-panel .settings-device-section article > span { color: var(--accent); background: #191919; }
+.settings-panel .settings-coming { color: var(--accent); background: #191919; }
+.settings-panel .settings-locked { background: #191919; }
+.settings-panel .settings-loading i { border-top-color: var(--accent); }
+.settings-panel :is(input, textarea, select):disabled { opacity: 1; }
+.settings-panel :is(.settings-password-form > button, .settings-device-section header button, .settings-privacy-actions button) { color: var(--settings-text); }
+.settings-panel .settings-privacy-actions button:first-child { color: #082215; background: var(--accent); }
+
+/* Import actions have their own hierarchy, including hover and keyboard focus. */
+body.oxyyra-soft-surfaces .settings-panel .my-ai-import-buttons > a.my-ai-secondary,
+body.oxyyra-soft-surfaces .settings-panel .my-ai-import-buttons > a.my-ai-secondary:is(:hover, :focus-visible) {
+  color: #151515; background: var(--settings-text);
+}
+body.oxyyra-soft-surfaces .settings-panel .my-ai-import-buttons > button.my-ai-secondary,
+body.oxyyra-soft-surfaces .settings-panel .my-ai-import-buttons > button.my-ai-secondary:is(:hover, :focus-visible) {
+  color: #151515; background: var(--settings-text);
+}
+.my-ai-import-buttons .my-ai-upload-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 44px; height: 44px; min-height: 44px; padding: 0;
+}
+
+@media (max-width: 980px) {
+  .my-ai-import-heading, .my-ai-import-status { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .my-ai-import-buttons { width: 100%; justify-content: space-between; }
+  .my-ai-import :is(button), .my-ai-import-status button { min-height: 44px; }
+  .settings-topbar { height: 64px; min-height: 64px; align-items: center; flex-direction: row; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; padding-right: 16px; }
+  .settings-mobile-logo { display: block; }
+  .settings-topbar .breadcrumb { gap: 8px; min-height: 32px; }
+  .settings-topbar-detail .settings-page-icon { display: none; }
+  .settings-content { padding-top: 18px; padding-bottom: 35px; }
+  .my-ai-lengths { display: none; }
+  .my-ai-length-dropdown { display: block; }
+  .settings-layout { margin-top: 0; gap: 0; }
+  .settings-menu-open .settings-panel { display: none; }
+  .settings-detail-open .settings-section-nav { display: none; }
+  .settings-section-nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    position: static;
+    overflow: visible;
+    padding: 0;
+    gap: 9px;
+    background: transparent;
+  }
+  .settings-section-nav button {
+    min-width: 0;
+    min-height: 78px;
+    grid-template-columns: 36px minmax(0, 1fr) 18px;
+    gap: 13px;
+    padding: 17px 19px;
+    border-radius: 13px;
+    color: #a4aaa3;
+    background: #111111;
+  }
+  .settings-section-nav button.active { background: #111111; color: #a4aaa3; }
+  .settings-section-nav button:hover { background: #191919; }
+  .settings-section-nav button > svg:first-child { width: 20px; height: 20px; color: var(--accent); }
+  .settings-section-nav strong {
+    color: var(--settings-muted);
+    font-size: var(--navigation-font-size);
+    font-weight: 400;
+  }
+  .settings-section-nav button.active strong { color: var(--settings-text); }
+  .settings-section-nav small { margin-top: 6px; color: var(--settings-muted); font-size: 11px; line-height: 1.5; }
+  .settings-option-arrow { display: block; color: #777d74; }
+  .settings-mobile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    margin: 0;
+    padding: 5px 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .settings-panel { min-height: 0; }
+  /* 16px editable text prevents iOS focus zoom; values stay white, placeholders muted. */
+  :is(.settings-panel, .settings-dialog) :is(input, textarea) { min-height: 46px; font-size: 16px; }
+  :is(.settings-panel, .settings-dialog) :is(input, textarea)::placeholder { font-size: 16px; }
+  .settings-panel :is(.settings-save-button, .settings-form > button, .danger-actions button,
+    .settings-password-form > button, .settings-privacy-actions button) { min-height: 44px; }
+}
+
+@media (forced-colors: active) {
+  body.oxyyra-soft-surfaces :is(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px;
+  }
+}
+.receipt-history {background:#111110;border-radius:13px;padding:24px;margin:24px 0;color:#e7e7e7;}
+.receipt-history h2 {font-size:17px;font-weight:500;}
+.receipt-history p,.receipt-history small {font-size:12px;color:#92928a;line-height:1.65;}
+.receipt-history-list article {display:flex;justify-content:space-between;gap:18px;align-items:center;padding:16px 0;}
+.receipt-history-list strong {font-size:13px;font-weight:500;}
+.receipt-history-list small {display:block;margin-top:5px;}
+.receipt-history-list a {font-size:12px;color:var(--accent);white-space:nowrap;text-decoration:none;}
+.overview-range {width:155px;}
+.overview-notice {color:#d9b685;font-size:12px;}
+.overview-daily-counts {margin-top:14px;color:#96978d;font-size:11px;}
+.overview-daily-counts summary {cursor:pointer;}
+.overview-daily-counts table {width:100%;margin-top:10px;text-align:left;border-collapse:collapse;}
+.overview-daily-counts :is(th,td) {padding:6px;font-weight:400;}
+.bar-chart .bar-pair {flex:1;max-width:34px;}
+.bar-chart .bar-pair i {min-height:0;}
+.bar-chart .bar-pair i.workspace-generated,.chart-legend i.workspace-generated {background:#bfb9a8;}
+.overview-activity-row {display:grid;grid-template-columns:1.4fr 1fr 1.4fr .8fr 1fr;gap:15px;padding:16px 20px;font-size:11px;text-decoration:none;color:#a9a89e;}
+.overview-activity-row>span:first-child {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e1e1db;}
+.overview-activity-row>span:nth-child(3) {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.support-thread {margin-top:25px;padding:22px;background:#111110;border-radius:13px;color:#e7e7e2;font-size:13px;}
+.support-thread header {display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.support-thread h3 {font-size:16px;font-weight:500;margin:0 0 6px;}
+.support-thread small {color:#92928a;font-size:11px;}
+.support-thread-messages {display:grid;gap:12px;margin:22px 0;max-height:480px;overflow:auto;padding-right:12px;scrollbar-width:thin;}
+.support-thread-messages .support-message {max-width:90%;padding:15px 18px;border-radius:11px;background:#1d1d1a;}
+.support-thread-messages .support-message.admin {margin-left:auto;background:#152219;}
+.support-thread-messages .support-message.status {padding:15px 18px;}
+.support-thread-messages p {margin:8px 0 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:#e3e3dc;}
+.support-thread form {display:grid;gap:10px;margin-top:18px;}
+.support-thread textarea {border:0;border-radius:9px;background:#1d1d1a;color:#e7e7e7;min-height:85px;padding:13px;font:inherit;line-height:1.6;resize:vertical;width:100%;}
+.support-thread textarea::placeholder {color:#7e8076;}
+.support-thread button,.support-thread-actions button,.support-ticket-history article>button {border:0;border-radius:8px;background:#242420;color:#deded7;padding:10px 14px;font:inherit;font-size:12px;cursor:pointer;}
+.support-thread form>button {justify-self:end;background:var(--accent);color:#07120b;font-weight:600;}
+.support-thread button:disabled {opacity:.45;cursor:not-allowed;}
+.support-thread-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;color:#92928a;font-size:12px;}
+.support-thread .support-thread-error {color:#e4a798;font-size:12px;}
+.support-ticket-history article {flex-wrap:wrap;}
+.pricing-card {display:flex;flex-direction:column;}
+.pricing-card>header {min-height:64px;}
+.pricing-card ul {flex:1;}
+.pricing-card>button {margin-top:auto;flex-shrink:0;}
+.plan-badge-slot {height:34px;flex-shrink:0;}
+.plan-badge-slot>em {display:inline-block;padding:5px 7px;border-radius:999px;background:#15291b;color:var(--accent);font-size:7px;font-style:normal;font-weight:600;}
+/* Keep mobile dashboard navigation outside the scrolling page content. */
+.sidebar {
+  overflow: hidden;
+}
+.sidebar > nav {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  padding-right: 5px;
+  margin-bottom: 10px;
+  scrollbar-color: #33332f transparent;
+  scrollbar-width: thin;
+}
+.sidebar > nav::-webkit-scrollbar {
+  width: 2px !important;
+  display: block !important;
+}
+.sidebar > nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar > nav::-webkit-scrollbar-thumb {
+  border: 0;
+  background: #33332f;
+}
+@supports selector(::-webkit-scrollbar) {
+  .sidebar > nav { scrollbar-width: auto; }
+}
+.sidebar .workspace-card,
+.sidebar .user-row { grid-template-columns: 34px minmax(0, 1fr) auto; }
+.sidebar :is(.workspace-card, .user-row) > span:nth-child(2) { min-width: 0; }
+.sidebar :is(.workspace-card, .user-row) strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.oxyyra-soft-surfaces .workspace-shell .workspace-composer textarea,
+body.oxyyra-soft-surfaces .workspace-shell .workspace-composer textarea:is(:focus, :focus-visible) {
+  background: transparent;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html.workspace-mobile-viewport,
+html.workspace-mobile-viewport body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+@media (max-width: 760px) {
+  .app-shell:not(.workspace-shell) {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-shell > :is(.main-panel, .training-main) {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-shell > :is(.main-panel, .training-main) > .topbar {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+  }
+
+  .app-shell > :is(.main-panel, .training-main) > .topbar + * {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
+  .workspace-shell {
+    position: fixed;
+    top: var(--workspace-viewport-top, 0px);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    height: var(--workspace-viewport-height, 100dvh);
+    min-height: 0;
+    overflow: hidden;
+  }
+  .workspace-shell .ai-workspace-panel { height: 100%; }
+  .workspace-shell .workspace-sidebar {
+    top: var(--workspace-viewport-top, 0px);
+    height: var(--workspace-viewport-height, 100dvh);
+    overflow: hidden;
+  }
+  .workspace-shell .mobile-dashboard-menu {
+    top: calc(var(--workspace-viewport-top, 0px) + max(13px, env(safe-area-inset-top)));
+  }
+  .workspace-shell .workspace-composer textarea { font-size: 16px; }
+}
+@media(max-width:1440px){.pricing-card header>span strong{font-size:19px;}}
+@media(max-width:700px){.overview-activity-row {grid-template-columns:1fr auto;padding:14px 12px;}.overview-activity-row>span:nth-child(2),.overview-activity-row>span:nth-child(3){display:none;}.overview-activity-row time{grid-column:1/-1;font-size:10px;}.support-thread{padding:17px;}.support-thread header{align-items:flex-start;flex-direction:column;}.support-thread-messages .support-message{max-width:100%;}.support-thread textarea{font-size:16px;}}
+
+/* Use the same hairline scrollbar for pages, cards, dialogs and menu lists.
+   Firefox keeps its native thin fallback; intentionally hidden bars stay hidden. */
+@supports selector(::-webkit-scrollbar) {
+  html,
+  body.oxyyra-soft-surfaces,
+  body.oxyyra-soft-surfaces * { scrollbar-width: auto !important; }
+
+  html::-webkit-scrollbar,
+  body.oxyyra-soft-surfaces::-webkit-scrollbar,
+  body.oxyyra-soft-surfaces *::-webkit-scrollbar {
+    width: 2px !important;
+    height: 2px !important;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  body.oxyyra-soft-surfaces::-webkit-scrollbar-thumb,
+  body.oxyyra-soft-surfaces *::-webkit-scrollbar-thumb { border: 0 !important; }
+}
